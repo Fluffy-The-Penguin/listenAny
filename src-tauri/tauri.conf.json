@@ -1,0 +1,59 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "listenAny",
+  "version": "0.1.0",
+  "identifier": "com.listenany.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "listenAny",
+        "minWidth": 360,
+        "minHeight": 500,
+        "width": 1000,
+        "height": 700,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "binaries/yt-dlp.exe": "yt-dlp.exe"
+    },
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    },
+    "windows": {
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlEN0RCMjJDREUzNDk1REMKUldUY2xUVGVMTEo5blJxY2lvS1hwWEJLY2R2Q3AyTkUrZzNpaTBPOEg5SlBmT1ZkZlhML1JwNlAK",
+      "endpoints": [
+        "https://github.com/Fluffy-The-Penguin/listenAny/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}
+
